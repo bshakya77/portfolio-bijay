@@ -9,21 +9,25 @@ import { CertificationsSection } from '@/app/components/certifications-section'
 import { ContactSection } from '@/app/components/contact-section'
 import { Footer } from '@/app/components/footer'
 import { ScrollToTop } from '@/app/components/scroll-to-top'
+import { BackgroundThemes } from '@/app/components/background-themes'
 
 export default function HomePage() {
   return (
     <main className="relative">
-      <Header />
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <EducationSection />
-      <ProjectsSection />
-      <SkillsSection />
-      <CertificationsSection />
-      <ContactSection />
-      <Footer />
-      <ScrollToTop />
+      <BackgroundThemes />
+      <div className="relative z-10">
+        <Header />
+        <HeroSection />
+        <AboutSection />
+        <ExperienceSection />
+        <EducationSection />
+        <ProjectsSection />
+        <SkillsSection />
+        <CertificationsSection />
+        <ContactSection />
+        <Footer />
+        <ScrollToTop />
+      </div>
     </main>
   )
 }

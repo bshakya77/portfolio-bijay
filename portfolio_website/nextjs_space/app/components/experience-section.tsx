@@ -16,7 +16,7 @@ type ExperienceItem = {
   title: string
   period: string
   isCurrent: boolean
-  description: string
+  description?: string
   highlights: string[]
 }
 
@@ -66,7 +66,7 @@ function ExperienceTimeline({
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{exp.period}</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-3">{exp.description}</p>
+                {exp.description && <p className="text-sm text-muted-foreground mb-3">{exp.description}</p>}
                 <ul className="space-y-1.5">
                   {exp.highlights.map((highlight) => (
                     <li

@@ -14,8 +14,7 @@ export function Footer() {
               <span className="text-base font-bold text-foreground">shakya</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Ph.D. candidate researching Deep Learning and Computer Vision to solve
-              real-world challenges through AI.
+              Applied AI Researcher &amp; Software Engineer
             </p>
           </div>
 

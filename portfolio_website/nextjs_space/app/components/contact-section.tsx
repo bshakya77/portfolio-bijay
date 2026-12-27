@@ -20,21 +20,17 @@ export function ContactSection() {
     }
     setStatus('sending')
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-      if (res?.ok) {
-        setStatus('sent')
-        setFormData({ name: '', email: '', subject: '', message: '' })
-        toast?.success?.('Message sent successfully!')
-      } else {
-        throw new Error('Failed to send')
-      }
+      const subject = encodeURIComponent(formData.subject?.trim() || 'Portfolio inquiry')
+      const body = encodeURIComponent(
+        `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`,
+      )
+      window.location.href = `mailto:${personalInfo?.email ?? ''}?subject=${subject}&body=${body}`
+      setStatus('sent')
+      setFormData({ name: '', email: '', subject: '', message: '' })
+      toast?.success?.('Your email app is ready to send the message.')
     } catch {
       setStatus('error')
-      toast?.error?.('Failed to send message. Please try again.')
+      toast?.error?.('Unable to open your email app. Please email directly instead.')
     }
   }
 

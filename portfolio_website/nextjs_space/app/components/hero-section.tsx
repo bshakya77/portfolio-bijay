@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { personalInfo } from '@/app/data/portfolio-data'
 import { motion } from 'framer-motion'
 import {
@@ -12,9 +13,15 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react'
-import { CountUpNumber } from './count-up-number'
 
 export function HeroSection() {
+  const [showCollaboration, setShowCollaboration] = useState(false)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => setShowCollaboration(current => !current), 5000)
+    return () => window.clearTimeout(timer)
+  }, [showCollaboration])
+
   return (
     <section
       id="home"
@@ -138,21 +145,16 @@ export function HeroSection() {
             </a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex items-center justify-center gap-8 sm:gap-12"
+          <button
+            type="button"
+            title="Switch note"
+            onClick={() => setShowCollaboration(current => !current)}
+            className="mx-auto rounded-lg bg-primary/10 px-4 py-2 text-sm font-medium italic text-primary"
           >
-            {(personalInfo?.stats ?? [])?.map((stat: any, i: number) => (
-              <div key={i} className="text-center">
-                <CountUpNumber value={stat?.value ?? 0} />
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                  {stat?.label ?? ''}
-                </p>
-              </div>
-            ))}
-          </motion.div>
+            Note: {showCollaboration
+              ? 'Open for collaboration in AI and Computer Vision research to solve real-world problems'
+              : 'Currently looking for AI/ML Researcher and Software Engineer roles'}
+          </button>
         </div>
       </div>
 

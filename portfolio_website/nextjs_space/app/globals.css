@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 180 10% 98%;
+    --background: 210 16% 94%;
     --foreground: 210 20% 10%;
 
     --card: 0 0% 100%;
@@ -16,20 +16,20 @@
     --primary: 205 75% 48%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 15% 94%;
+    --secondary: 210 15% 90%;
     --secondary-foreground: 210 20% 20%;
 
-    --muted: 200 15% 94%;
+    --muted: 210 15% 90%;
     --muted-foreground: 210 10% 46%;
 
-    --accent: 205 60% 92%;
+    --accent: 205 60% 88%;
     --accent-foreground: 205 75% 28%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 210 15% 90%;
-    --input: 210 15% 90%;
+    --border: 210 18% 84%;
+    --input: 210 18% 84%;
     --ring: 205 75% 48%;
 
     --radius: 0.625rem;
@@ -117,6 +117,64 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+.background-theme {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 16% 12%, hsl(var(--primary) / 0.045), transparent 28rem),
+    radial-gradient(circle at 88% 78%, hsl(var(--accent) / 0.055), transparent 32rem);
+}
+
+.background-theme__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.background-theme__glow {
+  position: absolute;
+  width: min(42vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.16;
+  transform: translateZ(0);
+}
+
+.background-theme__glow--one {
+  top: -18rem;
+  right: -10rem;
+  background: hsl(var(--primary));
+}
+
+.background-theme__glow--two {
+  bottom: -22rem;
+  left: -14rem;
+  background: hsl(var(--accent-foreground));
+}
+
+.dark .background-theme {
+  background:
+    radial-gradient(circle at 16% 12%, hsl(var(--primary) / 0.11), transparent 28rem),
+    radial-gradient(circle at 88% 78%, hsl(var(--accent) / 0.1), transparent 32rem);
+}
+
+.dark .background-theme__particles {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-theme__glow {
+    filter: blur(56px);
+  }
 }
 
 @keyframes count-up {

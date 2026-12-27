@@ -21,9 +21,6 @@ export function EducationSection() {
           <h2 className="text-3xl md:text-4xl font-bold font-display tracking-tight mb-3">
             Academic Background
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Building a strong foundation in computer science and AI research
-          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -46,9 +43,6 @@ export function EducationSection() {
                     <Calendar className="w-3.5 h-3.5" />
                     <span>{edu?.period ?? ''}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {edu?.description ?? ''}
-                  </p>
                 </div>
               </div>
             </motion.div>
