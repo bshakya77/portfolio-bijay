@@ -7,6 +7,19 @@
 			"command": "npm.cmd --prefix portfolio_website/nextjs_space run dev -- --hostname 127.0.0.1",
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Start portfolio website",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"--prefix",
+				"portfolio_website/nextjs_space",
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }
