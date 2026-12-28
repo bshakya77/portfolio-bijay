@@ -67,7 +67,7 @@ export const industrialExperience = [
     isCurrent: false,
     description: "Delivered Footlocker retail project managing customer delivery requests across USA, Canada, and Europe stores.",
     highlights: [
-      "Built store locator application using Google API and Kendo Telerik UI",
+      "Built store management application using .NET Core, Google API, SQL and Kendo Telerik UI",
       "Implemented report generation module using ITextSharp and Kendo Reporting",
       "Provided CI/CD support and optimized SQL stored procedures",
     ],
@@ -81,7 +81,7 @@ export const industrialExperience = [
     highlights: [
       "Built cart management system using ASP.NET Core and REST API",
       "Implemented JWT Bearer Authentication integrated with Swagger UI",
-      "Presented on ASP.NET Core framework and working mechanisms",
+      "Built SQL triggers, views, stored procedures, and automation scripts to optimize database performance",
     ],
   },
   {
