@@ -4,7 +4,7 @@ export const personalInfo = {
   lastName: "Shakya",
   title: "Ph.D. in Computer Science",
   tagline: "Applied AI and Computer Vision Researcher",
-  description: "Applied AI Researcher with Ph.D. in Computer Science, focusing on computer vision, small object detection, federated learning, and satellite imagery analysis. Brings 7 years of software engineering experience building applications in various domains using C#/.NET technology stack.",
+  description: "Applied AI Researcher with Ph.D. in Computer Science, focusing on computer vision, small object detection, federated learning, and satellite imagery analysis. Brings 6+ years of software engineering experience building applications in various domains using C#/.NET technology stack.",
   location: "Madison, South Dakota",
   institution: "Dakota State University",
   college: "The Beacom College of Computer and Cyber Sciences",
